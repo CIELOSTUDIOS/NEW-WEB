@@ -729,40 +729,131 @@
     }
 
     .services .section-heading {
-      max-width:14ch;
+      max-width:16ch;
       margin-bottom:2.4rem;
     }
 
-    .services ul {
+    .svc-list {
       list-style:none;
       margin:0;
       padding:0;
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      column-gap:4rem;
-    }
-
-    .services li {
-      padding:1.45rem 0;
+      max-width:62rem;
       border-top:1px solid rgba(244,233,219,.2);
     }
 
-    .services li:last-child {
+    .svc-item {
+      position:relative;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      align-items:center;
+      gap:clamp(1rem,4vw,3.5rem);
+      padding:1.6rem 0 1.6rem 1.4rem;
       border-bottom:1px solid rgba(244,233,219,.2);
+      color:var(--cream);
+      cursor:pointer;
+      transition:padding-left .35s ease,color .3s ease;
     }
 
-    .services h3 {
+    .svc-item::before {
+      content:"";
+      position:absolute;
+      left:0;
+      top:1.6rem;
+      bottom:1.6rem;
+      width:3px;
+      border-radius:2px;
+      background:var(--caramel);
+      transform:scaleY(0);
+      transform-origin:top;
+      transition:transform .35s ease;
+    }
+
+    .svc-item h3 {
       font-family:var(--display);
       font-weight:400;
-      font-size:1.8rem;
-      line-height:1.12;
+      font-size:clamp(1.7rem,2.8vw,2.4rem);
+      line-height:1.1;
       margin-bottom:.5rem;
+      color:rgba(244,233,219,.62);
+      transition:color .3s ease;
     }
 
-    .services li p {
-      color:rgba(244,233,219,.68);
-      font-size:.94rem;
+    .svc-item p {
+      max-width:46ch;
+      font-size:.98rem;
+      color:rgba(244,233,219,.62);
+      transition:color .3s ease;
     }
+
+    .svc-item:hover,
+    .svc-item:focus-visible {
+      padding-left:2.1rem;
+      color:var(--caramel);
+    }
+
+    .svc-item:hover::before,
+    .svc-item:focus-visible::before { transform:scaleY(1); }
+
+    .svc-item:hover h3,
+    .svc-item:focus-visible h3 { color:var(--cream); }
+
+    .svc-item:hover p,
+    .svc-item:focus-visible p { color:rgba(244,233,219,.84); }
+
+    /* services icons */
+    .svc-float {
+      width:clamp(4.75rem,11vw,7.5rem);
+      animation:svcFloat 5s ease-in-out infinite;
+    }
+    .svc-item:nth-child(2) .svc-float { animation-delay:-1s; }
+    .svc-item:nth-child(3) .svc-float { animation-delay:-2s; }
+    .svc-item:nth-child(4) .svc-float { animation-delay:-3s; }
+    .svc-item:nth-child(5) .svc-float { animation-delay:-4s; }
+
+    .svc-icon {
+      display:block;
+      width:100%;
+      height:auto;
+      overflow:visible;
+      transition:filter .3s ease;
+    }
+
+    .svc-item:hover .svc-icon,
+    .svc-item:focus-visible .svc-icon {
+      filter:drop-shadow(0 8px 18px rgba(217,160,102,.45));
+      animation:svcSpin .9s cubic-bezier(.3,.7,.2,1);
+    }
+
+    .svc-icon * {
+      fill:none;
+      stroke:currentColor;
+      stroke-width:2.2;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+    .svc-icon .solid { fill:currentColor; stroke:none; }
+
+    .svc-icon .beat,
+    .svc-icon .ring,
+    .svc-icon .blink,
+    .svc-icon .line { transform-box:fill-box; transform-origin:center; }
+
+    .svc-icon .beat    { animation:svcBeat 1.8s ease-in-out infinite; }
+    .svc-icon .ring    { animation:svcRing 2.6s ease-out infinite; }
+    .svc-icon .ring.r2 { animation-delay:-1.3s; }
+    .svc-icon .blink   { animation:svcBlink 3.6s ease-in-out infinite; }
+    .svc-icon .line    { transform-origin:left center; animation:svcType 3.2s ease-in-out infinite; }
+    .svc-icon .line.l2 { animation-delay:-.5s; }
+    .svc-icon .line.l3 { animation-delay:-1s; }
+    .svc-icon .antenna { animation:svcAntenna 1.6s ease-in-out infinite; }
+
+    @keyframes svcFloat   { 50%{transform:translateY(-6px)} }
+    @keyframes svcSpin    { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+    @keyframes svcBeat    { 0%,100%{transform:scale(1)} 15%{transform:scale(1.2)} 30%{transform:scale(1)} }
+    @keyframes svcRing    { 0%{transform:scale(.5);opacity:0} 30%{opacity:1} 100%{transform:scale(1.25);opacity:0} }
+    @keyframes svcBlink   { 0%,92%,100%{transform:scaleY(1)} 96%{transform:scaleY(.1)} }
+    @keyframes svcType    { 0%,100%{transform:scaleX(.35)} 50%{transform:scaleX(1)} }
+    @keyframes svcAntenna { 50%{opacity:.25} }
 
     /* FAQ */
 
@@ -932,7 +1023,6 @@
 
       .hero h1 { font-size:clamp(3.6rem,16vw,5.5rem); }
 
-      .services ul,
       .contact-options {
         grid-template-columns:1fr;
       }
@@ -1132,14 +1222,17 @@
           <div class="hv-tag">+248% reach</div>
         </div>
 
-                <!-- Decorative embedded phone image omitted -->
-        </div>
+        <!-- >>> PASTE YOUR ORIGINAL PHONE IMAGE TAG HERE <<<
+             Copy the <img class="hv-hand" ...> line from your current index.html
+             (the one with the long embedded image data) and put it on this line. -->
 
-        <div class="hv-chip chip-views"><span class="ico">&#9654;</span><div><small>Views</small><b>86.2K</b></div></div>
-        <div class="hv-chip chip-likes"><span class="ico">&#9829;</span><div><small>Likes</small><b>12.4K</b></div></div>
-        <div class="hv-chip chip-growth"><span class="ico">&#8599;</span><div><small>Reach</small><b>+248%</b></div></div>
-        <div class="hv-chip chip-followers"><span class="ico">&#9733;</span><div><small>New followers</small><b>+1,284</b></div></div>
       </div>
+
+      <div class="hv-chip chip-views"><span class="ico">&#9654;</span><div><small>Views</small><b>86.2K</b></div></div>
+      <div class="hv-chip chip-likes"><span class="ico">&#9829;</span><div><small>Likes</small><b>12.4K</b></div></div>
+      <div class="hv-chip chip-growth"><span class="ico">&#8599;</span><div><small>Reach</small><b>+248%</b></div></div>
+      <div class="hv-chip chip-followers"><span class="ico">&#9733;</span><div><small>New followers</small><b>+1,284</b></div></div>
+    </div>
 
     <div class="wrap">
 
@@ -1346,44 +1439,90 @@
       <p class="eyebrow">What we bring to the table</p>
 
       <h2 id="services-title" class="display section-heading">
-        If it gets your business noticed, we do it.
+        We’re your entire marketing team.
       </h2>
 
-      <ul>
-        <li>
-          <h3>Social Media Management in Belize</h3>
-          <p>Content created and managed for you, from planning and posting to community engagement and growth, for Belize businesses.</p>
+      <ul class="svc-list">
+
+        <li class="svc-item" tabindex="0">
+          <div>
+            <h3>Social Media Management</h3>
+            <p>Content planned, posted and managed for you, so your page never goes quiet.</p>
+          </div>
+          <div class="svc-float" aria-hidden="true">
+            <svg class="svc-icon" viewBox="0 0 64 64">
+              <rect x="17" y="5" width="30" height="54" rx="7"/>
+              <path d="M27 11h10"/>
+              <path class="beat" d="M32 42s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12z"/>
+            </svg>
+          </div>
         </li>
 
-        <li>
-          <h3>Brand Films &amp; Visual Ads</h3>
-          <p>Cinematic films and visual ads that tell your story and make your brand impossible to ignore.</p>
+        <li class="svc-item" tabindex="0">
+          <div>
+            <h3>Meta + Google Ads</h3>
+            <p>We create the videos and visuals, then run the campaigns that put them in front of the right customers.</p>
+          </div>
+          <div class="svc-float" aria-hidden="true">
+            <svg class="svc-icon" viewBox="0 0 64 64">
+              <circle cx="30" cy="34" r="22"/>
+              <circle cx="30" cy="34" r="13"/>
+              <circle class="solid" cx="30" cy="34" r="3.5"/>
+              <circle class="ring" cx="30" cy="34" r="22"/>
+              <circle class="ring r2" cx="30" cy="34" r="22"/>
+              <path d="M32 32L54 10M54 10v10M54 10H44"/>
+            </svg>
+          </div>
         </li>
 
-        <li>
-          <h3>Meta Ads (Facebook &amp; Instagram) and Google Ads</h3>
-          <p>Meta and Google campaigns built, tested, and optimized to put your Belize business in front of the right customers.</p>
+        <li class="svc-item" tabindex="0">
+          <div>
+            <h3>Website Design</h3>
+            <p>Fast, beautiful sites that turn visitors into customers, with SEO built in so Google sends them your way.</p>
+          </div>
+          <div class="svc-float" aria-hidden="true">
+            <svg class="svc-icon" viewBox="0 0 64 64">
+              <rect x="11" y="11" width="42" height="31" rx="3.5"/>
+              <path d="M4 48h56v2.5a3.5 3.5 0 0 1-3.5 3.5h-49A3.5 3.5 0 0 1 4 50.5z"/>
+              <path class="line l1" d="M18 20h16"/>
+              <path class="line l2" d="M18 27h24"/>
+              <path class="line l3" d="M18 34h12"/>
+            </svg>
+          </div>
         </li>
 
-        <li>
-          <h3>Website Design in Belize</h3>
-          <p>Fast, beautiful websites designed to turn visitors into customers.</p>
+        <li class="svc-item" tabindex="0">
+          <div>
+            <h3>Physical Brand Merchandise</h3>
+            <p>We design and plan the merch and printed collateral your brand needs to show up in the real world.</p>
+          </div>
+          <div class="svc-float" aria-hidden="true">
+            <svg class="svc-icon" viewBox="0 0 64 64">
+              <path d="M22 8L7 16l5 12 8-3.5V55h24V24.5l8 3.5 5-12-15-8c-1.5 4.5-5.5 7-10 7s-8.5-2.5-10-7z"/>
+              <circle class="beat" cx="32" cy="34" r="5"/>
+            </svg>
+          </div>
         </li>
 
-        <li>
-          <h3>SEO for Belize Businesses</h3>
-          <p>Search strategy and optimization that helps the right people in Belize find you on Google.</p>
+        <li class="svc-item" tabindex="0">
+          <div>
+            <h3>AI Agents</h3>
+            <p>Chatbots and voice agents that answer your customers around the clock.</p>
+          </div>
+          <div class="svc-float" aria-hidden="true">
+            <svg class="svc-icon" viewBox="0 0 64 64">
+              <path d="M32 14V8"/>
+              <circle class="solid antenna" cx="32" cy="6" r="3"/>
+              <rect x="12" y="14" width="40" height="28" rx="9"/>
+              <path d="M7 24v10M57 24v10"/>
+              <circle class="solid blink" cx="24" cy="28" r="3.5"/>
+              <circle class="solid blink" cx="40" cy="28" r="3.5"/>
+              <path d="M26 36h12"/>
+              <rect x="18" y="47" width="28" height="12" rx="4"/>
+            </svg>
+          </div>
         </li>
 
-        <li>
-          <h3>Physical Brand Merchandise</h3>
-          <p>Custom merch that carries your brand into the real world and keeps it in your customers' hands.</p>
-        </li>
-
-        <li>
-          <h3>Print &amp; Signage</h3>
-          <p>Signs, banners, and printed materials that keep your brand consistent everywhere.</p>
-        </li>
       </ul>
     </div>
   </section>
